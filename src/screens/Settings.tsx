@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent } from 'react'
 import { TopBar } from '../components/ui.tsx'
+import { BUNDLED_PHOTOS } from '../data/photos.ts'
 import { newPhotoId, shrinkPhoto, type Settings as SettingsData } from '../lib/store.ts'
 import { LEVELS, type ItemGroup } from '../types.ts'
 
@@ -44,7 +45,7 @@ export function Settings({ settings, onChange, onHome }: Props) {
   }
 
   function info(group: ItemGroup) {
-    const count = settings[group].length
+    const count = settings[group].length + BUNDLED_PHOTOS[group].length
     if (count === 0) return '아직 넣은 사진이 없어서 기본 그림으로 놀이합니다.'
     if (count >= settings.level) return `사진 ${count}장. 사진만으로 놀이합니다.`
     return `사진 ${count}장. ${settings.level}장 이상이면 사진만으로 놀이하고, 그 전에는 기본 그림과 섞여 나옵니다.`
@@ -92,6 +93,9 @@ export function Settings({ settings, onChange, onHome }: Props) {
             ))}
           </div>
           <p>{info(group)}</p>
+          {BUNDLED_PHOTOS[group].length > 0 && (
+            <p>이 중 {BUNDLED_PHOTOS[group].length}장은 앱에 포함된 사진이라 모든 기기에 똑같이 나옵니다.</p>
+          )}
         </div>
       ))}
       {message && (
@@ -100,8 +104,8 @@ export function Settings({ settings, onChange, onHome }: Props) {
         </p>
       )}
       <p className="fine">
-        여기서 넣은 사진은 이 기기의 이 브라우저에만 저장됩니다. 다른 기기에서는 보이지 않습니다. 그림자 찾기는 기본
-        그림으로만 진행합니다.
+        여기서 넣은 사진은 이 기기의 이 브라우저에만 저장되고, 브라우저의 사이트 데이터를 지우면 함께 지워집니다. 모든
+        기기에서 계속 쓸 사진은 프로젝트의 사진 폴더에 넣어 배포하세요. 그림자 찾기는 기본 그림으로만 진행합니다.
       </p>
     </section>
   )

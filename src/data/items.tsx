@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { Item, ItemGroup } from '../types.ts'
 import type { Settings } from '../lib/store.ts'
+import { BUNDLED_PHOTOS } from './photos.ts'
 
 // 기본 그림. 사진을 넣기 전에도 놀이할 수 있게 하는 용도.
 
@@ -65,9 +66,11 @@ const DEFAULTS: Record<ItemGroup, Item[]> = { cars: VEHICLES, emblems: EMBLEMS }
 
 /**
  * 놀이에 쓸 그림 묶음.
- * 보호자 설정에서 넣은 사진이 보기 개수 이상이면 사진만 쓰고, 모자라면 기본 그림을 섞어서 씀.
+ * 사진은 두 종류: 프로젝트에 포함된 사진(모든 기기 공통)과 보호자 설정에서 넣은 사진(그 기기만).
+ * 사진이 보기 개수 이상이면 사진만 쓰고, 모자라면 기본 그림을 섞어서 씀.
  */
 export function buildPool(group: ItemGroup, settings: Settings): Item[] {
-  const photos: Item[] = settings[group].map((p) => ({ id: `local-${p.id}`, name: '', kind: 'photo', src: p.src }))
+  const local: Item[] = settings[group].map((p) => ({ id: `local-${p.id}`, name: '', kind: 'photo', src: p.src }))
+  const photos = [...BUNDLED_PHOTOS[group], ...local]
   return photos.length >= settings.level ? photos : [...photos, ...DEFAULTS[group]]
 }
