@@ -1,0 +1,18 @@
+{
+  "name": "빵빵 놀이터",
+  "short_name": "빵빵 놀이터",
+  "description": "자동차로 한글과 숫자를 익히는 유아용 놀이",
+  "lang": "ko",
+  "start_url": ".",
+  "scope": ".",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#D9F0FF",
+  "theme_color": "#D9F0FF",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
