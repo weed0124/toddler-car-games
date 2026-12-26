@@ -58,7 +58,7 @@ export default function App() {
 
   switch (screen.name) {
     case 'home':
-      return <Home onStart={start} onSettings={() => setScreen({ name: 'settings' })} />
+      return <Home mode={settings.mode} onStart={start} onSettings={() => setScreen({ name: 'settings' })} />
 
     case 'settings':
       return <Settings settings={settings} onChange={changeSettings} onHome={goHome} />

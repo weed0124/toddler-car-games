@@ -2,7 +2,7 @@ import { useState, type ChangeEvent } from 'react'
 import { TopBar } from '../components/ui.tsx'
 import { BUNDLED_PHOTOS } from '../data/photos.ts'
 import { newPhotoId, shrinkPhoto, type Settings as SettingsData } from '../lib/store.ts'
-import { LEVELS, type ItemGroup } from '../types.ts'
+import { LEVELS, MODES, type ItemGroup } from '../types.ts'
 
 type Props = {
   settings: SettingsData
@@ -54,6 +54,19 @@ export function Settings({ settings, onChange, onHome }: Props) {
   return (
     <section className="view settings">
       <TopBar title="보호자 설정" onHome={onHome} />
+      <div className="box">
+        <h3>첫 화면에 보여 줄 놀이</h3>
+        <div className="levels">
+          {MODES.map((m) => (
+            <button key={m.id} aria-pressed={settings.mode === m.id} onClick={() => apply({ ...settings, mode: m.id })}>
+              {m.label}
+            </button>
+          ))}
+        </div>
+        <p>교육용: 번호판 읽기, 글자 찾기, 같은 번호판, 그림자 찾기</p>
+        <p>놀이용: 같은 자동차, 다른 하나 찾기, 짝 맞추기, 같은 엠블럼</p>
+        <p>이 화면은 첫 화면의 "빵빵 놀이터" 제목을 2.5초 동안 꾹 누르면 열립니다.</p>
+      </div>
       <div className="box">
         <h3>난이도 (보기 개수)</h3>
         <div className="levels">

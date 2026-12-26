@@ -1,14 +1,14 @@
-import type { ItemGroup, Level } from '../types.ts'
-import { LEVELS } from '../types.ts'
+import type { ItemGroup, Level, Mode } from '../types.ts'
+import { LEVELS, MODES } from '../types.ts'
 
 // 보호자 설정 저장. 이 기기의 브라우저(localStorage)에만 보관함.
 
 export type Photo = { id: string; src: string }
-export type Settings = { level: Level } & Record<ItemGroup, Photo[]>
+export type Settings = { level: Level; mode: Mode } & Record<ItemGroup, Photo[]>
 
 // 시제품과 같은 키를 써서, 이미 넣어 둔 사진이 있으면 그대로 불러옴
 const KEY = 'bbang.v1'
-const DEFAULTS: Settings = { level: 6, cars: [], emblems: [] }
+const DEFAULTS: Settings = { level: 6, mode: 'all', cars: [], emblems: [] }
 
 export function loadSettings(): Settings {
   try {
@@ -16,6 +16,7 @@ export function loadSettings(): Settings {
     if (!saved) return DEFAULTS
     return {
       level: LEVELS.includes(saved.level as Level) ? (saved.level as Level) : DEFAULTS.level,
+      mode: MODES.some((m) => m.id === saved.mode) ? (saved.mode as Mode) : DEFAULTS.mode,
       cars: Array.isArray(saved.cars) ? saved.cars : [],
       emblems: Array.isArray(saved.emblems) ? saved.emblems : [],
     }

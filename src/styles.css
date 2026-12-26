@@ -338,31 +338,38 @@ label:focus-within {
   background: var(--soft);
 }
 
-.hold {
-  flex: none;
-  align-self: center;
+/* 제목: 길게 누르면 보호자 설정. 누르는 동안 아래 줄이 차오름 */
+.title {
   position: relative;
-  overflow: hidden;
-  background: transparent;
-  font-family: var(--body);
-  font-size: 15px;
-  text-decoration: underline;
-  padding: 10px 14px;
+  background: none;
+  padding: 4px 16px 10px;
+  letter-spacing: inherit;
 }
 
-.hold::after {
+.title::after {
   content: '';
   position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 4px;
-  width: 0;
+  left: 16px;
+  right: 16px;
+  bottom: 2px;
+  height: 5px;
+  border-radius: 3px;
   background: var(--num);
+  transform: scaleX(0);
+  transform-origin: left;
 }
 
-.hold.pressing::after {
-  width: 100%;
-  transition: width 1s linear;
+.title.pressing::after {
+  transform: scaleX(1);
+  transition: transform var(--hold, 2500ms) linear;
+}
+
+/* 교육용, 놀이용처럼 놀이가 4개일 때: 세로 2열 2줄, 가로 4열 1줄 */
+@media (orientation: landscape) {
+  .menu[data-n='4'] {
+    grid-auto-rows: minmax(104px, 60%);
+    align-content: center;
+  }
 }
 
 /* ---------- 그림 공통: 들어 있는 칸 크기에 맞춰 커짐 ---------- */
